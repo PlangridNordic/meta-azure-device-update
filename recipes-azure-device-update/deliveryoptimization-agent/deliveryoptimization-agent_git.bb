@@ -14,8 +14,7 @@ SRC_URI = "${DO_SRC_URI};protocol=https;branch=${DO_GIT_BRANCH}"
 DO_GIT_COMMIT ?= "b61de2d347c8032562056b18f90ec710e531baf8"
 SRCREV = "${DO_GIT_COMMIT}"
 
-PV = "1.0+git${SRCPV}"
-S = "${WORKDIR}/git" 
+PV = "1.0+git"
 
 SRC_URI += "file://Findlibproxy.cmake.patch"
 SRC_URI += "file://Findglib-2.0.cmake.patch"

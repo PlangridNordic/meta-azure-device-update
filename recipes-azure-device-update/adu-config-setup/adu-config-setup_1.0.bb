@@ -18,7 +18,7 @@ SRC_URI = " \
     file://setup-adu-dirs.sh \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 inherit systemd
 
@@ -37,10 +37,10 @@ do_install() {
     # This runs after adu.mount via systemd dependency
     
     install -d ${D}${sbindir}
-    install -m 0755 ${WORKDIR}/setup-adu-dirs.sh ${D}${sbindir}/
+    install -m 0755 ${UNPACKDIR}/setup-adu-dirs.sh ${D}${sbindir}/
     
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/adu-oobe.service ${D}${systemd_system_unitdir}/
+    install -m 0644 ${UNPACKDIR}/adu-oobe.service ${D}${systemd_system_unitdir}/
     
     # =========================================================================
     # Install configuration templates to /usr/share/adu-config-templates
@@ -50,9 +50,9 @@ do_install() {
     # du-config.json.template is kept as reference for users to customize
     
     install -d ${D}${datadir}/adu-config-templates
-    install -m 0644 ${WORKDIR}/du-config.json ${D}${datadir}/adu-config-templates/
-    install -m 0644 ${WORKDIR}/du-config.json.template ${D}${datadir}/adu-config-templates/
-    install -m 0644 ${WORKDIR}/du-diagnostics-config.json ${D}${datadir}/adu-config-templates/
+    install -m 0644 ${UNPACKDIR}/du-config.json ${D}${datadir}/adu-config-templates/
+    install -m 0644 ${UNPACKDIR}/du-config.json.template ${D}${datadir}/adu-config-templates/
+    install -m 0644 ${UNPACKDIR}/du-diagnostics-config.json ${D}${datadir}/adu-config-templates/
     
     # =========================================================================
     # Install systemd-tmpfiles configuration
@@ -60,7 +60,7 @@ do_install() {
     # This ensures /adu/logs directory is cleaned periodically (on /adu partition)
     
     install -d ${D}${sysconfdir}/tmpfiles.d
-    install -m 0644 ${WORKDIR}/adu-logs.conf ${D}${sysconfdir}/tmpfiles.d/
+    install -m 0644 ${UNPACKDIR}/adu-logs.conf ${D}${sysconfdir}/tmpfiles.d/
     
     # =========================================================================
     # Create diagnostic log directory on boot partition

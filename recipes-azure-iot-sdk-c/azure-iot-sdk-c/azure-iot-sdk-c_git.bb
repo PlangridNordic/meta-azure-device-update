@@ -10,9 +10,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=4283671594edec4c13aeb073c219237a"
 SRC_URI = "gitsm://github.com/Azure/azure-iot-sdk-c.git;protocol=https;branch=main"
 
 SRCREV = "021212f84f3014709f11314a829e22bc537c11e2"
-PV = "1.0+git${SRCPV}"
+PV = "1.0+git"
 
-S = "${WORKDIR}/git"
 
 # Local source support for development
 # Enable: Set USE_LOCAL_AZIOT_SDK_C_SOURCE=1 and ensure it's passed through to BitBake:

@@ -15,7 +15,7 @@ SRC_URI = " \
     file://adu-filesystem-layout.service \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 inherit systemd
 
@@ -28,11 +28,11 @@ RDEPENDS:${PN} = "azure-device-update bash"
 do_install() {
     # Install setup script
     install -d ${D}${sbindir}
-    install -m 0755 ${WORKDIR}/setup-adu-filesystem.sh ${D}${sbindir}/
+    install -m 0755 ${UNPACKDIR}/setup-adu-filesystem.sh ${D}${sbindir}/
     
     # Install systemd service
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/adu-filesystem-layout.service ${D}${systemd_system_unitdir}/
+    install -m 0644 ${UNPACKDIR}/adu-filesystem-layout.service ${D}${systemd_system_unitdir}/
 }
 
 FILES:${PN} = " \

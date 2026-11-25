@@ -15,9 +15,8 @@ SRCREV = "f757bb06e71adb829edcaf2867abc4e87c5aa23f"
 SRC_URI += "file://0001-Fixup-compiler-warning.patch \
             file://0002-fix-gcc13-base64-compile-error.patch \
             "
-PV = "1.0+git${SRCPV}"
+PV = "1.0+git"
 
-S = "${WORKDIR}/git"
 
 # util-linux for uuid-dev
 # libxml2 for libxml2-dev

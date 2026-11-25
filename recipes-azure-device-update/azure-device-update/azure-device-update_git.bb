@@ -133,13 +133,13 @@ python() {
             #
             # do_configure:prepend() {
             #    mkdir -p ${S}/cmake/modules/
-            #    cp ${WORKDIR}/Findmosquitto.cmake ${S}/cmake/modules/
+            #    cp ${UNPACKDIR}/Findmosquitto.cmake ${S}/cmake/modules/
             # }
             #
             # Copy the find module during configure
             d.prependVar('do_configure', '''
             mkdir -p ${S}/cmake/modules/
-            cp ${WORKDIR}/Findmosquitto.cmake ${S}/cmake/modules/
+            cp ${UNPACKDIR}/Findmosquitto.cmake ${S}/cmake/modules/
             ''')
 
             # Add extra CMake options
@@ -155,8 +155,7 @@ python() {
 
 SRCREV = "${ADU_GIT_COMMIT}"
 
-PV = "1.1+git${SRCPV}"
-S = "${WORKDIR}/git"
+PV = "1.1+git"
 
 # DEPENDS are the build-time dependencies that must be built
 # and available BEFORE the current recipe can be built.

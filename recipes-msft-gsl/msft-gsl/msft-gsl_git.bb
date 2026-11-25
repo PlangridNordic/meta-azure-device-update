@@ -12,7 +12,6 @@ SRC_URI = "git://github.com/microsoft/GSL.git;protocol=https;branch=main"
 # tag v2.0.0
 SRCREV = "1995e86d1ad70519465374fb4876c6ef7c9f8c61"
 
-S = "${WORKDIR}/git"
 
 inherit cmake
 

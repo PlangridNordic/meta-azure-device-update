@@ -15,7 +15,7 @@ SRC_URI = " \
     file://adu-persistence-symlinks.service \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 inherit systemd
 
@@ -31,11 +31,11 @@ RCONFLICTS:${PN} = "adu-persistent-overlay"
 do_install() {
     # Install setup script
     install -d ${D}${sbindir}
-    install -m 0755 ${WORKDIR}/setup-adu-symlinks.sh ${D}${sbindir}/
+    install -m 0755 ${UNPACKDIR}/setup-adu-symlinks.sh ${D}${sbindir}/
     
     # Install systemd service
     install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${WORKDIR}/adu-persistence-symlinks.service ${D}${systemd_system_unitdir}/
+    install -m 0644 ${UNPACKDIR}/adu-persistence-symlinks.service ${D}${systemd_system_unitdir}/
 }
 
 FILES:${PN} = " \

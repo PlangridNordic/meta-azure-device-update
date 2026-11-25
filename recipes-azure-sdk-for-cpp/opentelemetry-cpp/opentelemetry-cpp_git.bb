@@ -7,9 +7,8 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SRC_URI = "git://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=main"
 
 SRCREV = "4bd64c9a336fd438d6c4c9dad2e6b61b0585311f"
-PV = "1.0+git${SRCPV}"
+PV = "1.0+git"
 
-S = "${WORKDIR}/git"
 
 DEPENDS = "gtest googlebenchmark"
 

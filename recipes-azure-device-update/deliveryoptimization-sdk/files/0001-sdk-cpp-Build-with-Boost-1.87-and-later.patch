@@ -1,0 +1,42 @@
+Subject: [PATCH] sdk-cpp: Build with Boost 1.87 and later
+
+Boost 1.87 removed the deprecated Asio names: io_service (and its
+header), and resolving a {host, service} query. Use io_context and the
+resolve(host, service) overload, which exist since Boost 1.66.
+
+Upstream-Status: Pending
+---
+diff --git a/sdk-cpp/src/internal/rest/util/do_http_client.cpp b/sdk-cpp/src/internal/rest/util/do_http_client.cpp
+index ec58d6e..56049f5 100644
+--- a/sdk-cpp/src/internal/rest/util/do_http_client.cpp
++++ b/sdk-cpp/src/internal/rest/util/do_http_client.cpp
+@@ -2,10 +2,7 @@
+ 
+ #include <thread>
+ #include <boost/asio/connect.hpp>
+-// Debian10 uses 1.67 while Ubuntu18.04 has 1.65.1.
+-// Starting in 1.66, boost::asio::io_service changed to io_context and retained io_service as a typedef.
+-// Include this header explicitly to get it regardless of which boost version is installed.
+-#include <boost/asio/io_service.hpp>
++#include <boost/asio/io_context.hpp>
+ #include <boost/asio/ip/tcp.hpp>
+ #include <gsl/gsl_util>
+ 
+@@ -40,7 +37,7 @@ public:
+     boost::system::error_code Connect(ushort port)
+     {
+         tcp::resolver resolver{_ioc};
+-        const auto endpoints = resolver.resolve({ "127.0.0.1", std::to_string(port) });
++        const auto endpoints = resolver.resolve("127.0.0.1", std::to_string(port));
+         boost::system::error_code ec;
+         boost::asio::connect(_socket, endpoints, ec);
+         return ec;
+@@ -58,7 +55,7 @@ public:
+     }
+ 
+ private:
+-    net::io_service _ioc;
++    net::io_context _ioc;
+     net::ip::tcp::socket _socket{_ioc};
+ };
+ 

@@ -1,0 +1,23 @@
+Subject: [PATCH] sdk-cpp: Do not require the Boost.System library
+
+Boost.System has been header-only since Boost 1.69, and Boost 1.89
+removed its stub library and CMake package (boost_system). The installed
+deliveryoptimization_sdk-config.cmake still asks for the "system"
+component, so every user of the SDK fails to configure. The SDK itself
+only links Boost.Filesystem (sdk-cpp/CMakeLists.txt).
+
+Upstream-Status: Pending
+---
+diff --git a/sdk-cpp/build/cmake/deliveryoptimization_sdk-config.cmake b/sdk-cpp/build/cmake/deliveryoptimization_sdk-config.cmake
+index 63e550b..003e2c5 100644
+--- a/sdk-cpp/build/cmake/deliveryoptimization_sdk-config.cmake
++++ b/sdk-cpp/build/cmake/deliveryoptimization_sdk-config.cmake
+@@ -3,7 +3,7 @@
+ 
+ include(CMakeFindDependencyMacro)
+ if (${CMAKE_VERSION} VERSION_GREATER "3.9.0")
+-    find_dependency(Boost COMPONENTS filesystem system)
++    find_dependency(Boost COMPONENTS filesystem)
+ else ()
+     # Old cmake versions do not support extra args to find_dependency
+     find_dependency(Boost)

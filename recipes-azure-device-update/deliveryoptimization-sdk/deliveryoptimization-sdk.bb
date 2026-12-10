@@ -55,6 +55,8 @@ python __anonymous() {
 
 
 SRC_URI += "file://do_fstream_patch_for_static_function.patch"
+SRC_URI += "file://0001-sdk-cpp-Build-with-Boost-1.87-and-later.patch"
+SRC_URI += "file://0002-sdk-cpp-Do-not-require-the-Boost.System-library.patch"
 
 DEPENDS = "boost curl libproxy msft-gsl"
 

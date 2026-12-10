@@ -1,3 +1,10 @@
+do_port_finder.h: Include <fstream>
+
+The header uses file streams without including <fstream>, which newer
+compilers do not pull in through other headers.
+
+Upstream-Status: Pending
+
 diff --git a/sdk-cpp/src/internal/rest/util/do_port_finder.h b/sdk-cpp/src/internal/rest/util/do_port_finder.h
 index 7ae2fbd..f0362c8 100644
 --- a/sdk-cpp/src/internal/rest/util/do_port_finder.h

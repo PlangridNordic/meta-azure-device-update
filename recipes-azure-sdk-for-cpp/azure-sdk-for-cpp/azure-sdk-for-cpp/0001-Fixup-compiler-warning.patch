@@ -4,6 +4,8 @@ Date: Thu, 26 Jan 2023 15:30:46 -0500
 Subject: [PATCH] Fixup compiler warning:
 
 client_certificate_credential.hpp:60:9: error: 'Azure::Identity::ClientCertificateCredential' declared with greater visibility than the type of its field 'Azure::Identity::ClientCertificateCredential::m_pkey' [-Werror=attributes]
+
+Upstream-Status: Pending
 ---
  .../inc/azure/identity/client_certificate_credential.hpp        | 2 ++
  1 file changed, 2 insertions(+)

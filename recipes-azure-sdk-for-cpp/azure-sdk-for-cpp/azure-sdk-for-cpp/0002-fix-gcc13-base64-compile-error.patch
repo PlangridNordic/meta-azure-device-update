@@ -4,6 +4,8 @@ Date:   Tue Aug 22 20:49:35 2023 +0000
 
     Address gcc13 compilation  issue
 
+Upstream-Status: Pending
+
 diff --git a/sdk/core/azure-core/inc/azure/core/base64.hpp b/sdk/core/azure-core/inc/azure/core/base64.hpp
 index 6f65a0b7..cc2a7054 100644
 --- a/sdk/core/azure-core/inc/azure/core/base64.hpp

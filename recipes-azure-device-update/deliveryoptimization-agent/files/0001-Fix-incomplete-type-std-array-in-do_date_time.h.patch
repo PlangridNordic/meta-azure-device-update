@@ -3,6 +3,7 @@ From: jw-msft <84477130+jw-msft@users.noreply.github.com>
 Date: Wed, 5 Feb 2025 20:54:59 +0000
 Subject: [PATCH] Fix incomplete type std::array in do_date_time.h
 
+Upstream-Status: Pending
 ---
  client-lite/src/util/do_date_time.h | 1 +
  sdk-cpp/src/do_download.cpp         | 1 +

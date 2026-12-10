@@ -3,6 +3,7 @@ From: jw-msft <84477130+jw-msft@users.noreply.github.com>
 Date: Wed, 5 Feb 2025 23:39:08 +0000
 Subject: [PATCH] add glib incl paths client-lite CMakeLists.txt
 
+Upstream-Status: Pending
 ---
  client-lite/CMakeLists.txt | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)

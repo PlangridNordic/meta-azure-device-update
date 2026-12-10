@@ -14,3 +14,7 @@ DEPENDS = "gtest googlebenchmark"
 
 inherit cmake
 
+
+# This revision says cmake_minimum_required(VERSION 3.1), which CMake 4
+# refuses. The build itself works with the 3.5 policies.
+EXTRA_OECMAKE += "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"

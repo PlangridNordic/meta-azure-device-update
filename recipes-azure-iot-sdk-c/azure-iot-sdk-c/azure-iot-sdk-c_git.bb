@@ -87,3 +87,8 @@ FILES:${PN} += " \
 FILES:${PN}-dev += "${exec_prefix}/cmake"
 
 BBCLASSEXTEND = "native nativesdk"
+
+# The submodules (deps/azure-macro-utils-c and others) say
+# cmake_minimum_required(VERSION 2.8.11), which CMake 4 refuses. The build
+# itself works with the 3.5 policies.
+EXTRA_OECMAKE += "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"

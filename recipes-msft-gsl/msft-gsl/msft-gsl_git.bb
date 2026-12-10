@@ -16,3 +16,6 @@ SRCREV = "1995e86d1ad70519465374fb4876c6ef7c9f8c61"
 inherit cmake
 
 EXTRA_OECMAKE += "-DGSL_TEST=OFF"
+# v2.0.0 says cmake_minimum_required(VERSION 3.1.3), which CMake 4 refuses.
+# The build itself works with the 3.5 policies.
+EXTRA_OECMAKE += "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"

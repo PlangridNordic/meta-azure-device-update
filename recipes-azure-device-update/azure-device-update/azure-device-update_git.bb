@@ -29,7 +29,9 @@ ADU_GENERATION ?= "1"
 ADU_EMBED_TEST_ROOT_KEYS ?= "0"
 
 # For gen1, the release come out of develop branch, not main.
-ADU_GIT_BRANCH ?= "feature/vnext-delta"
+# feature/vnext-delta was rewritten upstream and no longer contains
+# ADU_GIT_COMMIT; feature/vnext-delta-backup still does.
+ADU_GIT_BRANCH ?= "feature/vnext-delta-backup"
 ADU_SRC_URI ?= "git://github.com/Azure/iot-hub-device-update"
 ADU_GIT_PROTOCOL ?= "https"
 SRC_URI = "${ADU_SRC_URI};protocol=${ADU_GIT_PROTOCOL};branch=${ADU_GIT_BRANCH}"

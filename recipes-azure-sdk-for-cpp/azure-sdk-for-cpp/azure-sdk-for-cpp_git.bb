@@ -24,6 +24,15 @@ DEPENDS = "util-linux curl openssl libxml2 opentelemetry-cpp"
 
 inherit cmake
 
+# GCC 15's libstdc++ headers no longer include <cstdint> indirectly, and
+# this revision relies on that (uint8_t in attestation's crypto.hpp, at
+# least). Include it in every C++ file rather than patching each header.
+CXXFLAGS += "-include cstdint"
+
+# The SDK builds with -Werror by default, so every warning a newer GCC adds
+# stops the build.
+EXTRA_OECMAKE += "-DWARNINGS_AS_ERRORS=OFF"
+
 do_install:append() {
     # Fix hardcoded TMPDIR paths in CMake target files
     # Replace absolute paths to libraries with just the library names

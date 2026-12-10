@@ -50,7 +50,7 @@ python __anonymous() {
 }
 
 # util-linux for uuid-dev
-DEPENDS = "util-linux curl openssl boost cpprest libproxy msft-gsl"
+DEPENDS = "util-linux curl openssl boost libproxy msft-gsl"
 
 inherit cmake
 

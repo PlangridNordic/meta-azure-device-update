@@ -7,6 +7,9 @@ SRC_URI = "\
     file://deviceupdate-agent.service \
 "
 
+# Only local files, unpacked straight into UNPACKDIR.
+S = "${UNPACKDIR}"
+
 SYSTEMD_SERVICE:${PN} = "deviceupdate-agent.service"
 
 do_install:append() {

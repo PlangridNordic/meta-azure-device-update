@@ -1,0 +1,58 @@
+From: Richard Röjfors <richard@puffinpack.se>
+Subject: [PATCH] agent: Do not shut down an agent that was not started
+
+When the health check fails (e.g. du-config.json not owned by adu), or
+switching to the runas user fails, main() goes to its exit path, which
+calls ShutdownAgent() although StartupAgent() never ran. ShutdownAgent()
+then works on state that was never initialized and the agent dies with
+SIGSEGV, before the log file (buffered) is written, so nothing tells why.
+
+Only call ShutdownAgent() once StartupAgent() has been called; otherwise
+just uninitialize logging, which flushes the log file. The agent then
+exits with 1 and "Agent health check failed." in its log.
+
+Upstream-Status: Pending
+
+---
+ src/agent/src/main.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+--- a/src/agent/src/main.c
++++ b/src/agent/src/main.c
+@@ -1003,6 +1003,11 @@
+     const bool is_cli_mode =
+         (launchArgs.healthCheckOnly) || (launchArgs.extensionFilePath != NULL) || (launchArgs.ipcCommand != NULL);
+ 
++    // Set once StartupAgent() has been called: ShutdownAgent() undoes it, and
++    // must not run before it (e.g. after a failed health check), when the
++    // agent's state is not initialized.
++    bool agent_started = false;
++
+     if (launchArgs.healthCheckOnly)
+     {
+         if (HealthCheck(&launchArgs))
+@@ -1134,6 +1139,7 @@
+     signal(SIGINT, OnShutdownSignal);
+     signal(SIGTERM, OnShutdownSignal);
+ 
++    agent_started = true;
+     if (!StartupAgent(&launchArgs))
+     {
+         goto done;
+@@ -1174,10 +1180,15 @@
+ done:
+     Log_Info("Agent exited with code %d", ret);
+ 
+-    if (!is_cli_mode)
++    if (!is_cli_mode && agent_started)
+     {
+         ShutdownAgent();
+     }
++    else
++    {
++        // ShutdownAgent() does this too; flushes the log file.
++        ADUC_Logging_Uninit();
++    }
+ 
+     ADUC_ConfigInfo_ReleaseInstance(config);
+ 
